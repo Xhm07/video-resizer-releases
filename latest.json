@@ -1,12 +1,12 @@
 {
   "schema_version": 1,
-  "version": "2.7.3",
-  "tag_name": "v2.7.3",
-  "title": "视频改尺寸 v2.7.3",
-  "notes": "1. 新增 CBR（恒定码率）的输出\r\n2. PNG 序列帧读取更快，并且修复了有时读取失败的情况\r\n3. 框内原片的缩放范围扩大到 30%–300%",
-  "page_url": "https://github.com/Xhm07/video-resizer-releases/releases/tag/v2.7.3",
+  "version": "2.7.6",
+  "tag_name": "v2.7.6",
+  "title": "视频套版 / VideoBatch v2.7.6",
+  "notes": "1. 软件更名为「视频套版 / VideoBatch」，更新图标。\r\n2. 新增英文、西班牙文、泰文、越南文界面，共支持六种界面语言。\r\n3. 复用正片、单独修改不再随配置保存；复用正片启动时默认折叠。\r\n4. 修复单语言模式下框和尾卡的组合冲突。\r\n5. 修复已有成片的输出目录被误报为混有素材的问题。",
+  "page_url": "https://github.com/Xhm07/video-resizer-releases/releases/tag/v2.7.6",
   "asset_name": "VideoResizeSetup.exe",
-  "asset_url": "https://github.com/Xhm07/video-resizer-releases/releases/download/v2.7.3/VideoResizeSetup.exe",
-  "sha256": "3f55477fc484c561a346d88d1a2a8e08c28abe3d1f3a6d39efd4b60a224a56ed",
-  "asset_size": 132919706
+  "asset_url": "https://github.com/Xhm07/video-resizer-releases/releases/download/v2.7.6/VideoResizeSetup.exe",
+  "sha256": "e85514469ecfa2dec9fc4af9ea4be9599facd6fd114529a871cffc0abddba290",
+  "asset_size": 132967523
 }
