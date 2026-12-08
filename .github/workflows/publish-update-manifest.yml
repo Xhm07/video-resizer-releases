@@ -53,21 +53,21 @@ jobs:
               raise RuntimeError(f"版本标签格式无效：{tag_name}")
 
           assets = release.get("assets") or []
-          asset = next(
-              (
-                  item
-                  for item in assets
-                  if str(item.get("name") or "").lower()
-                  == "videoresizesetup.exe"
-              ),
-              None,
-          )
+          installers = {str(item.get("name") or "").lower(): item for item in assets}
+          asset = installers.get("videobatchsetup.exe") or installers.get("videoresizesetup.exe")
           if asset is None:
-              raise RuntimeError("Release 中找不到 VideoResizeSetup.exe")
+              raise RuntimeError("Release 中找不到正式安装包")
 
           digest = str(asset.get("digest") or "").lower()
           if not re.fullmatch(r"sha256:[0-9a-f]{64}", digest):
               raise RuntimeError("安装包缺少有效的 SHA256")
+
+          # 同时提供新旧名称时，两个安装包的内容保持一致。
+          legacy = installers.get("videoresizesetup.exe")
+          if str(asset["name"]).lower() == "videobatchsetup.exe" and legacy is not None:
+              if (str(legacy.get("digest") or "").lower() != digest
+                      or int(legacy.get("size") or 0) != int(asset.get("size") or 0)):
+                  raise RuntimeError("VideoResizeSetup.exe 与 VideoBatchSetup.exe 内容不一致")
 
           manifest = {
               "schema_version": 1,
